@@ -1,0 +1,191 @@
+/* Base and themes. The three inks also make up every illustration. */
+:root {
+  color-scheme: light;
+  --blue: hsl(189.23077 24.5283% 58.43137%);
+  --paper: #E2E4D2;
+  --ink: #455957;
+  --bg: var(--paper);
+  --button-shade: #3e504e;
+  --text: var(--ink);
+  --skyline: url("../images/skyline.png");
+  --space: 1rem;
+  --section: clamp(4.8rem, 7vw, 6rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#light:checked)) {
+    color-scheme: dark;
+    --bg: var(--ink);
+  --button-shade: #d5d7c6;
+    --text: var(--paper);
+    --skyline: url("../images/skyline-dark.png");
+  }
+}
+:root:has(#dark:checked) {
+  color-scheme: dark;
+  --bg: var(--ink);
+  --button-shade: #d5d7c6;
+  --text: var(--paper);
+  --skyline: url("../images/skyline-dark.png");
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 1rem/1.55 Arial, sans-serif; }
+h1, h2, h3, .brand, .stats strong { font-family: Georgia, serif; font-weight: normal; }
+h2 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.04em; margin-bottom: 1.3rem; }
+h3 { font-size: 1.8rem; line-height: 1.13; margin: .45rem 0 .7rem; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px dashed var(--text);  }
+input, select, textarea, button { font: inherit; }
+.wrap, .header-inner { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.section { padding-block: var(--section); }
+
+.label, .edition, figcaption, .date { font: bold .76rem/1.45 Arial, sans-serif; letter-spacing: .09em; }
+.label, .edition { text-transform: uppercase; }
+.label { margin-bottom: .8rem; }
+.section p + p { margin-top: .8rem; }
+.band { border-top: 1px solid var(--text); border-bottom: 1px solid var(--text); }
+.button { display: inline-block; padding: .75rem 1.15rem; border: 1px solid var(--text); background: var(--bg); color: var(--text); font-size: .9rem; font-weight: bold; text-decoration: none; }
+.primary, .button:hover { color: var(--bg); background: var(--text); }
+.button:hover { text-decoration: underline; }
+
+/* Header and navigation. The checkbox keeps the mobile drawer state. */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--text); }
+.header-inner, .brand, .site-nav ul, .theme-switch { display: flex; align-items: center; }
+.header-inner { justify-content: space-between; min-height: 4.25rem; }
+.brand { gap: .6rem; font-size: 1.45rem; text-decoration: none; }
+.brand img { width: 2rem; }
+.menu-toggle, .theme-switch input, .theme-switch legend, .tiles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.menu-button, .menu-close { padding: .7rem .8rem; border: 1px solid var(--text); }
+.site-nav { position: fixed; top: 0; right: 0; bottom: 0; z-index: 3; width: min(82%, 20rem); background: var(--bg); padding: 1.25rem; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space); overflow: auto; visibility: hidden; transform: translateX(100%); transition: transform .24s, visibility .24s; }
+.site-nav ul { list-style: none; flex-direction: column; align-items: flex-start; padding: 0; }
+.site-nav a { display: block; padding: .65rem .4rem; text-decoration: none; font-size: .92rem; }
+.site-nav a:hover { text-decoration: underline; }
+.backdrop { display: none; position: fixed; inset: 0; z-index: 2; background: var(--ink); opacity: .72; }
+.site-header:has(#menu-toggle:checked) .site-nav { visibility: visible; transform: translateX(0); }
+#menu-toggle:checked ~ .backdrop { display: block; }
+.menu-toggle:focus-visible + label, .site-header:has(.menu-toggle:focus-visible) .menu-close, .theme-switch input:focus-visible + label, .tiles input:focus-visible + label { outline: 3px dashed var(--text);  }
+.theme-switch { border: 1px solid var(--text); padding: .18rem; border-radius: 2rem; }
+.theme-switch label { font-size: .78rem; padding: .48rem .66rem; border-radius: 2rem; }
+.theme-switch input:checked + label { background: var(--text); color: var(--bg); }
+
+/* Hero and its two calls to action. */
+.hero { position: relative; display: grid; place-items: center; min-height: 81svh; padding: 5.5rem 1rem 13rem; background: var(--bg) var(--skyline) center bottom / cover; text-align: center; border-bottom: 1px solid var(--text); }
+.hero-copy { padding: .75rem; }
+.hero h1 { font-size: clamp(3.7rem, 9.5vw, 8.6rem); line-height: 1.06; letter-spacing: -.065em; }
+.hero h1 em { font-weight: normal; }
+.date { margin-top: .65rem; font-size: .86rem; letter-spacing: .045em; }
+.date span, figcaption span { padding: 0 .4rem; }
+.edition { position: absolute; top: 1.1rem; right: 1.25rem; border: 1px solid var(--text); padding: .25rem .65rem; border-radius: 1rem; font-size: .66rem; background: var(--bg); }
+.actions .button {
+  transition: transform 250ms ease-out, background-color 250ms ease-out,
+              box-shadow 250ms ease-out, opacity 250ms ease-out;
+}
+.actions .button:not(.primary) { background: transparent; }
+.actions .button:hover, .actions .button:focus-visible { text-decoration: none; }
+.actions .primary:hover, .actions .primary:focus-visible {
+  background-color: var(--button-shade);
+  box-shadow: 0 4px 10px rgb(45 58 57 / 18%);
+  transform: translateY(-3px);
+}
+.actions .button:not(.primary):hover, .actions .button:not(.primary):focus-visible {
+  color: var(--text);
+  opacity: .91;
+  transform: translateY(-2px);
+}
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-top: 1.45rem; }
+
+/* About. Stats wrap as a group; the figure retains its caption. */
+.about, .venue { display: grid; gap: 2rem; align-items: center; }
+.about p, .venue p { max-width: 53ch; }
+.stats, .key { list-style: none; display: flex; flex-wrap: wrap; padding: 0; gap: 1.4rem; }
+.stats { border-top: 1px solid var(--text); margin-top: 1.5rem; padding-top: .7rem; }
+.stats li { font-size: .81rem; }
+.stats strong { display: block; font-size: 2rem; }
+figure img { width: 100%; }
+figcaption { margin-top: .65rem; font-weight: normal; letter-spacing: .035em; }
+
+/* Studio cards. Only the card's available width controls its inner layout. */
+.studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
+.studio { container-type: inline-size; border: 1px solid var(--text); transition: transform .2s; }
+.studio:first-child { grid-column: 1 / -1; }
+.studio:hover { transform: translateY(-.3rem); }
+.studio-inner { display: grid; height: 100%; }
+.studio img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.studio-copy { align-self: center; padding: 1.3rem; }
+.studio-copy .label { margin-bottom: 0; }
+@container (width > 34rem) {
+  .studio-inner { grid-template-columns: 1.15fr 1fr; }
+  .studio-copy { padding: 2rem; }
+  .studio-copy h3 { font-size: 2.8rem; }
+}
+
+/* Schedule. Each session type carries the same edge marker as its legend. */
+.key { gap: .6rem 1.3rem; margin-bottom: 1.4rem; }
+.key li { padding-left: .6rem; font-size: .88rem; }
+.walk { border-left: .4rem solid var(--blue); }
+.lab { border-left: .4rem double var(--text); }
+.shared { background: var(--text); color: var(--bg); border-left: .4rem dotted var(--bg); }
+.key .shared { padding-right: .6rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 42rem; }
+caption { text-align: left; padding: .9rem 0; font-weight: bold; }
+th, td { border-bottom: 1px solid var(--text); padding: .85rem; text-align: left; }
+thead, tfoot { background: var(--text); color: var(--bg); }
+thead th, tfoot th, tfoot td { border-color: var(--bg); }
+tbody:nth-child(even) th[scope="rowgroup"] { border-left: .35rem solid var(--blue); }
+tbody th[scope="rowgroup"] { font-family: Georgia, serif; font-size: 1.2rem; }
+
+/* Registration. Real form controls retain their keyboard and validation behaviour. */
+form { max-width: 54rem; margin-top: 1.8rem; }
+form fieldset { border: 0; padding: 0; margin-bottom: 1.5rem; min-width: 0; }
+form legend { font-weight: bold; margin-bottom: .7rem; }
+.fields { display: grid; gap: 1rem; }
+form label { display: block; font-size: .94rem; }
+.fields input, select, textarea { display: block; width: 100%; min-width: 0; padding: .7rem; border: 1px solid var(--text); border-radius: 0; color: var(--text); background: var(--bg); margin-top: .3rem; }
+.tiles { display: flex; flex-wrap: wrap; gap: .6rem; }
+.tiles label { display: flex; align-items: center; gap: .55rem; border: 1px solid var(--text); padding: .65rem .8rem; }
+.tiles label::before { content: ""; display: inline-block; width: 1rem; height: 1rem; border: 2px solid var(--text); }
+.tiles input[type="radio"] + label::before { border-radius: 50%; }
+.tiles input[type="checkbox"] + label::before { border-radius: .15rem; }
+.tiles input:checked + label { background: var(--text); color: var(--bg); }
+.tiles input:checked + label::before { border-color: var(--bg); background: var(--blue); }
+form :user-invalid, .tiles input:user-invalid + label { outline: 3px solid #D53535; }
+form .button { margin-top: 1rem; }
+form:has(:invalid) button { background: var(--bg); color: var(--text); border-style: dashed; opacity: .78; }
+
+/* FAQ, venue and footer. The interactive venue map is supplied by OpenStreetMap. */
+details { border-top: 1px solid var(--text); padding: 1rem 0; }
+details:last-child { border-bottom: 1px solid var(--text); }
+details[open] { border-left: .35rem solid var(--blue); padding-left: 1rem; }
+summary { font-weight: bold; }
+details p { margin-top: .6rem; max-width: 65ch; }
+.venue { border-top: 1px solid var(--text); }
+address { font-style: normal; font-weight: bold; }
+.venue p { margin: 1rem 0; }
+iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--text); border-radius: .7rem; }
+footer { background: var(--text); color: var(--bg); padding: 2.5rem 0 4.5rem; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.footer-inner > div { flex: 1 1 14rem; }
+footer a:focus-visible { outline: 3px dashed var(--bg); }
+.back-top { position: fixed; bottom: .8rem; right: .8rem; z-index: 1; color: var(--text); background: var(--bg); border: 1px solid var(--text); padding: .5rem .75rem; font-size: .8rem; text-decoration: none; }
+
+/* Wider screens. Cards keep using their independent container query. */
+@media (width >= 40em) {
+  .about, .venue { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .fields { grid-template-columns: 1fr 1fr; }
+  .hero { padding-bottom: 15rem; }
+}
+@media (width >= 64em) {
+  .site-header .menu-toggle, .menu-button, .menu-close, #menu-toggle:checked ~ .backdrop { display: none; }
+  .site-nav { position: static; width: auto; padding: 0; overflow: visible; transform: none; visibility: visible; flex-direction: row; align-items: center; gap: 1.4rem; }
+  .site-nav ul { flex-direction: row; gap: .6rem; }
+  .about, .venue { gap: 5rem; }
+}
+/* Respect visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .site-nav, .studio, .actions .button { transition: none; }
+  .studio:hover, .actions .button:hover, .actions .button:focus-visible,
+  .actions .button:not(.primary):hover, .actions .button:not(.primary):focus-visible { transform: none; }
+}
