@@ -1,4 +1,7 @@
 /* Base and themes. The three inks also make up every illustration. */
+html {
+  scroll-behavior: smooth;
+}
 :root {
   color-scheme: light;
   --blue: hsl(189.23077 24.5283% 58.43137%);
